@@ -1,0 +1,52 @@
+# values-local.yaml (k3d/local)
+# Intended for: k3d + Traefik + nip.io + local-path storage
+
+global:
+  storageClass: local-path
+
+wordpressUsername: admin
+wordpressPassword: admin
+
+service:
+  type: ClusterIP
+
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hostname: store-urumi-demo-1.127.0.0.1.nip.io
+  tls: false
+
+mariadb:
+  enabled: true
+  auth:
+    rootPassword: root
+    password: bn_wordpress
+  primary:
+    persistence:
+      enabled: true
+      storageClass: local-path
+      size: 2Gi
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 300m
+        memory: 768Mi
+
+persistence:
+  enabled: true
+  storageClass: local-path
+  size: 2Gi
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 300m
+    memory: 768Mi
+
+# Keep it simple for local; no autoscaling, no TLS, no strict security hardening.
+autoscaling:
+  enabled: false

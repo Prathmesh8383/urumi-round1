@@ -1,0 +1,75 @@
+# values-prod.yaml (production)
+# Assumptions:
+# - Ingress controller exists (Traefik or NGINX)
+# - DNS points to ingress LB
+# - TLS is managed via cert-manager OR you provide an existing TLS secret
+
+global:
+  storageClass: gp3
+
+wordpressUsername: admin
+# In real prod: use existingSecret instead of plain password values
+# existingSecret: wp-admin-secret
+wordpressPassword: "CHANGE_ME"
+
+service:
+  type: ClusterIP
+
+ingress:
+  enabled: true
+  ingressClassName: traefik
+  hostname: store-REPLACE_ME.stores.example.com
+  tls: true
+  # Option A (cert-manager): uncomment annotations and set issuer
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+  extraTls:
+    - hosts:
+        - store-REPLACE_ME.stores.example.com
+      secretName: store-REPLACE_ME-tls
+
+mariadb:
+  enabled: true
+  auth:
+    rootPassword: "CHANGE_ME"
+    password: "CHANGE_ME"
+  primary:
+    persistence:
+      enabled: true
+      storageClass: gp3
+      size: 20Gi
+    resources:
+      requests:
+        cpu: 250m
+        memory: 1Gi
+      limits:
+        cpu: "1"
+        memory: 2Gi
+
+persistence:
+  enabled: true
+  storageClass: gp3
+  size: 10Gi
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "1"
+    memory: 1Gi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPU: 70
+  targetMemory: 75
+
+# Best-effort security defaults (chart support may vary by version)
+# In real prod you'd also add NetworkPolicies, PodSecurity admission labels, etc.
+containerSecurityContext:
+  enabled: true
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false

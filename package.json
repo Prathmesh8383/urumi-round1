@@ -1,0 +1,24 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "api": "node server.js",
+    "ui": "npm --prefix urumi-dashboard run dev",
+    "dev": "concurrently \"npm run api\" \"npm run ui\"",
+    "build:ui": "npm --prefix urumi-dashboard run build",
+    "typecheck:ui": "npm --prefix urumi-dashboard run typecheck",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nanoid": "^3.3.11"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

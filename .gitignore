@@ -1,0 +1,7 @@
+node_modules/
+urumi-dashboard/node_modules/
+dist/
+urumi-dashboard/dist/
+.env
+*.log
+.DS_Store
